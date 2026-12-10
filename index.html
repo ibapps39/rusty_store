@@ -15,26 +15,26 @@
 const SITE = {
 
   // ---- The basics ----
-  name:     "Mountain Relief Cream",
+  name:     "Rusty's Relief Cream",
   tagline:  "Fast, cooling relief for sore muscles and achy joints.",
-  size:     "4 oz jar",
-  price:    "$15",
+  size:     "Xoz",
+  price:    "$/oz",
 
   // ---- Short description (one or two sentences) ----
-  about: "Made in small batches. Rub a small amount into the sore area and feel the cooling relief set in.",
+  about: "A little goes a long way!",
 
   // ---- How to use ----
-  directions: "Apply a thin layer to the sore area up to 3 times a day. Rub in gently until absorbed. Wash your hands afterward.",
+  directions: "Apply a thin layer to the sore area as needed. Rub in gently until absorbed.",
 
   // ---- Ingredients: one line each, "name" and "amount" ----
   // Add or delete lines freely. Keep the commas and curly braces.
   ingredients: [
-    { name: "Menthol",        amount: "4%" },
-    { name: "Camphor",        amount: "3%" },
-    { name: "Arnica extract", amount: "2%" },
-    { name: "Shea butter",    amount: "" },
-    { name: "Beeswax",        amount: "" },
-    { name: "Coconut oil",    amount: "" },
+    { name: "Ingredient 1",   amount: "4%" },
+    { name: "Ingredient 2",   amount: "3%" },
+    { name: "👀",             amount: "2%" },
+    { name: "🌿",             amount: "x" },
+    { name: "Beeswax",        amount: "x" },
+    { name: "Coconut oil",    amount: "x" },
   ],
 
   // ---- Warnings: one per line ----
@@ -48,15 +48,23 @@ const SITE = {
     "Keep out of reach of children.",
   ],
 
-  // ---- Payment ----
-  // Put the QR code image file in the same folder as this page and
-  // type its file name here (e.g. "qr.png"). Leave "" to show a placeholder.
-  qrImage:     "qr.png",
+  // ---- QR CODE #1: share this website ----
+  // This QR code is made automatically from the link below.
+  siteUrl:   "https://ibapps39.github.io/rusty_store/",
+  shareText: "Scan to open this page",
+
+  // ---- QR CODE #2: payment ----
+  // Easiest: type the Venmo username (no @). The QR code is made automatically.
+  venmoUser:   "your-venmo-name",
   payText:     "Scan to pay with Venmo",
-  venmoHandle: "@your-venmo-name",
   payNote:     "Please put your name and “cream” in the payment note.",
 
-  // Optional extra payment link (PayPal, Cash App, etc). Leave "" to hide.
+  // Using something else (Cash App, PayPal, a screenshot of a QR)?
+  // Upload the image to the same folder and put its file name here, e.g. "qr.png".
+  // If this is filled in, it is used instead of the Venmo username QR.
+  payQrImage:  "",
+
+  // Optional extra payment link. Leave "" to hide the button.
   payLink:      "",
   payLinkLabel: "Pay online",
 
@@ -66,7 +74,7 @@ const SITE = {
 </script>
 <!-- ═══════════════════ STOP: nothing below needs editing ═══════════════════ -->
 
-<title>Pain Relief Cream</title>
+<title>Relief Cream</title>
 <style>
   :root {
     --bg: #f3f7f6;
@@ -120,8 +128,8 @@ const SITE = {
   .warnings { padding-left: 1.2em; margin: 0; }
   .warnings li { margin-bottom: 6px; }
 
-  /* Payment: the big moment */
-  .pay {
+  /* QR boxes */
+  .qrbox {
     background: var(--card);
     border: 3px solid var(--accent);
     border-radius: 16px;
@@ -129,7 +137,7 @@ const SITE = {
     text-align: center;
     margin-top: 40px;
   }
-  .pay h2 { margin: 0 0 16px; font-size: 1.6rem; }
+  .qrbox h2 { margin: 0 0 16px; font-size: 1.6rem; }
   .qr {
     width: min(320px, 100%);
     aspect-ratio: 1;
@@ -139,10 +147,11 @@ const SITE = {
     display: grid;
     place-items: center;
     overflow: hidden;
+    padding: 14px;
   }
-  .qr img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .qr .placeholder { color: #555; padding: 20px; font-size: 1rem; }
-  .handle { font-size: 1.5rem; font-weight: 700; margin: 0; }
+  .qr img, .qr canvas { width: 100% !important; height: 100% !important; object-fit: contain; display: block; }
+  .qr .placeholder { color: #555; font-size: 1rem; }
+  .small { color: var(--muted); margin: 8px 0 0; word-break: break-all; }
   .note { color: var(--muted); margin: 8px 0 0; }
   .btn {
     display: inline-block; margin-top: 16px; padding: 12px 22px;
@@ -176,17 +185,23 @@ const SITE = {
   <h2>Warnings</h2>
   <ul class="warnings" id="warnings"></ul>
 
-  <section class="pay" aria-label="Payment">
+  <section class="qrbox" aria-label="Payment">
     <h2 id="payText"></h2>
-    <div class="qr" id="qr"></div>
-    <p class="handle" id="handle"></p>
+    <div class="qr" id="payQr"></div>
     <p class="note" id="payNote"></p>
     <a class="btn" id="payLink" hidden></a>
+  </section>
+
+  <section class="qrbox" aria-label="Share this page">
+    <h2 id="shareText"></h2>
+    <div class="qr" id="shareQr"></div>
+    <p class="small" id="shareUrl"></p>
   </section>
 
   <footer id="contact"></footer>
 </main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
   const $ = (id) => document.getElementById(id);
   document.title = SITE.name;
@@ -212,22 +227,37 @@ const SITE = {
   });
 
   $("payText").textContent = SITE.payText;
-  $("handle").textContent = SITE.venmoHandle;
   $("payNote").textContent = SITE.payNote;
+  $("shareText").textContent = SITE.shareText;
+  $("shareUrl").textContent = SITE.siteUrl;
   $("contact").textContent = SITE.contact;
 
-  const qr = $("qr");
-  function showPlaceholder() {
-    qr.innerHTML = '<div class="placeholder">QR code goes here.<br>Add your image file and set <b>qrImage</b> at the top of index.html.</div>';
+  function placeholder(box, msg) {
+    box.innerHTML = '<div class="placeholder">' + msg + '</div>';
   }
-  if (SITE.qrImage) {
+
+  function makeQr(box, text) {
+    if (!window.QRCode) { placeholder(box, "QR code could not load. Check your connection."); return; }
+    box.innerHTML = "";
+    new QRCode(box, { text: text, width: 512, height: 512, correctLevel: QRCode.CorrectLevel.M });
+  }
+
+  // Share QR
+  if (SITE.siteUrl) makeQr($("shareQr"), SITE.siteUrl);
+  else placeholder($("shareQr"), "Set <b>siteUrl</b> at the top of index.html.");
+
+  // Payment QR
+  const pay = $("payQr");
+  if (SITE.payQrImage) {
     const img = new Image();
     img.alt = "QR code for payment";
-    img.onerror = showPlaceholder;
-    img.src = SITE.qrImage;
-    qr.appendChild(img);
+    img.onerror = () => placeholder(pay, "Payment image not found. Check the file name in <b>payQrImage</b>.");
+    img.src = SITE.payQrImage;
+    pay.appendChild(img);
+  } else if (SITE.venmoUser) {
+    makeQr(pay, "https://venmo.com/u/" + SITE.venmoUser.replace(/^@/, ""));
   } else {
-    showPlaceholder();
+    placeholder(pay, "Set <b>venmoUser</b> at the top of index.html.");
   }
 
   if (SITE.payLink) {
