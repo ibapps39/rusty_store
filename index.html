@@ -16,9 +16,9 @@ const SITE = {
 
   // ---- The basics ----
   name:     "Rusty's Relief Cream",
-  tagline:  "Fast, cooling relief for sore muscles and achy joints.",
-  size:     "Xoz",
-  price:    "$/oz",
+  tagline:  "Fast relief for sore muscles and achy joints.",
+  size:     "10oz",
+  price:    "$",
 
   // ---- Short description (one or two sentences) ----
   about: "A little goes a long way!",
@@ -51,25 +51,21 @@ const SITE = {
   // ---- QR CODE #1: share this website ----
   // This QR code is made automatically from the link below.
   siteUrl:   "https://ibapps39.github.io/rusty_store/",
-  shareText: "Scan to open this page",
+  shareText: "Share this page",
 
   // ---- QR CODE #2: payment ----
   // Easiest: type the Venmo username (no @). The QR code is made automatically.
   venmoUser:   "your-venmo-name",
-  payText:     "Scan to pay with Venmo",
-  payNote:     "Please put your name and “cream” in the payment note.",
+  payText:     "Pay with Venmo",
+  payNote:     "Add your name + “cream” in the note.",
 
   // Using something else (Cash App, PayPal, a screenshot of a QR)?
   // Upload the image to the same folder and put its file name here, e.g. "qr.png".
   // If this is filled in, it is used instead of the Venmo username QR.
   payQrImage:  "",
 
-  // Optional extra payment link. Leave "" to hide the button.
-  payLink:      "",
-  payLinkLabel: "Pay online",
-
   // ---- Contact ----
-  contact: "Questions? Text or email: your-email@example.com",
+  contact: "Questions? your-email@example.com",
 };
 </script>
 <!-- ═══════════════════ STOP: nothing below needs editing ═══════════════════ -->
@@ -82,7 +78,6 @@ const SITE = {
     --ink: #13262a;
     --muted: #4d6366;
     --accent: #0d7a78;
-    --accent-ink: #ffffff;
     --line: #13262a;
   }
   @media (prefers-color-scheme: dark) {
@@ -92,111 +87,115 @@ const SITE = {
       --ink: #eaf3f2;
       --muted: #9db5b7;
       --accent: #4fc3bf;
-      --accent-ink: #0f1c1e;
       --line: #eaf3f2;
     }
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
     background: var(--bg);
     color: var(--ink);
-    font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
-  main { max-width: 640px; margin: 0 auto; padding: 40px 20px 64px; }
-  h1 { font-size: clamp(2.2rem, 8vw, 3.4rem); line-height: 1.05; margin: 0 0 12px; letter-spacing: -0.02em; }
-  h2 { font-size: 1.25rem; margin: 40px 0 12px; }
-  .tagline { font-size: 1.25rem; color: var(--muted); margin: 0 0 8px; }
-  .price { font-weight: 700; margin: 0 0 24px; }
-
-  /* Ingredient label */
-  .label {
+  .card {
+    width: 100%;
+    max-width: 880px;
+    margin: 16px;
+    padding: 24px;
     background: var(--card);
     border: 3px solid var(--line);
-    padding: 14px 16px;
-    max-width: 380px;
+    border-radius: 14px;
   }
-  .label h3 { margin: 0; font-size: 2rem; line-height: 1; letter-spacing: -0.01em; }
-  .label .size { margin: 4px 0 0; font-size: 0.95rem; }
-  .label .rule-thick { border: 0; border-top: 8px solid var(--line); margin: 8px 0; }
-  .label .rule-thin  { border: 0; border-top: 1px solid var(--line); margin: 0; }
-  .label ul { list-style: none; margin: 0; padding: 0; }
-  .label li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
-  .label li:last-child { border-bottom: 0; }
-  .label .head { font-weight: 700; font-size: 0.9rem; display: flex; justify-content: space-between; padding: 2px 0; }
 
-  .warnings { padding-left: 1.2em; margin: 0; }
-  .warnings li { margin-bottom: 6px; }
+  /* Top */
+  h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.05; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .tagline { margin: 0; color: var(--muted); font-size: 1.1rem; }
+  .meta { margin: 8px 0 0; }
+  .meta b { color: var(--accent); }
 
-  /* QR boxes */
-  .qrbox {
-    background: var(--card);
-    border: 3px solid var(--accent);
-    border-radius: 16px;
-    padding: 28px 20px;
-    text-align: center;
-    margin-top: 40px;
+  /* Middle row: ingredients + warnings */
+  .mid {
+    display: grid;
+    grid-template-columns: minmax(0, 260px) 1fr;
+    gap: 20px;
+    margin-top: 18px;
   }
-  .qrbox h2 { margin: 0 0 16px; font-size: 1.6rem; }
+  .label { border: 2px solid var(--line); padding: 8px 10px; }
+  .label h3 { margin: 0; font-size: 1.4rem; line-height: 1; }
+  .label .size { margin: 2px 0 0; font-size: 0.8rem; }
+  .label hr.thick { border: 0; border-top: 6px solid var(--line); margin: 5px 0 3px; }
+  .label ul { list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
+  .label li { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; border-top: 1px solid var(--line); }
+  .label li:first-child { border-top: 0; }
+  .warn h3 { margin: 0 0 4px; font-size: 1rem; }
+  .warn ul { margin: 0; padding-left: 1.1em; font-size: 0.85rem; color: var(--muted); }
+  .warn li { margin-bottom: 1px; }
+
+  /* QR row: always side by side */
+  .qrs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+  .qrbox { text-align: center; border: 3px solid var(--accent); border-radius: 12px; padding: 12px; }
+  .qrbox h2 { margin: 0 0 8px; font-size: 1.15rem; }
   .qr {
-    width: min(320px, 100%);
+    width: min(100%, 200px);
     aspect-ratio: 1;
-    margin: 0 auto 16px;
+    margin: 0 auto;
     background: #fff;
-    border-radius: 8px;
+    border-radius: 6px;
     display: grid;
     place-items: center;
     overflow: hidden;
-    padding: 14px;
+    padding: 8px;
   }
   .qr img, .qr canvas { width: 100% !important; height: 100% !important; object-fit: contain; display: block; }
-  .qr .placeholder { color: #555; font-size: 1rem; }
-  .small { color: var(--muted); margin: 8px 0 0; word-break: break-all; }
-  .note { color: var(--muted); margin: 8px 0 0; }
-  .btn {
-    display: inline-block; margin-top: 16px; padding: 12px 22px;
-    background: var(--accent); color: var(--accent-ink);
-    font-weight: 700; text-decoration: none; border-radius: 10px;
+  .qr .placeholder { color: #555; font-size: 0.75rem; }
+  .cap { margin: 8px 0 0; font-size: 0.85rem; color: var(--muted); word-break: break-all; }
+
+  footer { margin-top: 14px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 600px) {
+    .mid { grid-template-columns: 1fr; }
+    .card { padding: 16px; }
+    .qrs { gap: 10px; }
+    .qrbox { padding: 8px; }
+    .qrbox h2 { font-size: 1rem; }
   }
-  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  footer { margin-top: 40px; color: var(--muted); font-size: 0.95rem; }
 </style>
 </head>
 <body>
-<main>
+<main class="card">
   <h1 id="name"></h1>
   <p class="tagline" id="tagline"></p>
-  <p class="price" id="price"></p>
-  <p id="about"></p>
+  <p class="meta"><b id="price"></b> &middot; <span id="about"></span></p>
+  <p class="meta" id="directions"></p>
 
-  <h2>How to use</h2>
-  <p id="directions"></p>
+  <div class="mid">
+    <section class="label" aria-label="Ingredients">
+      <h3>Ingredients</h3>
+      <p class="size" id="size"></p>
+      <hr class="thick">
+      <ul id="ingredients"></ul>
+    </section>
+    <section class="warn" aria-label="Warnings">
+      <h3>Warnings</h3>
+      <ul id="warnings"></ul>
+    </section>
+  </div>
 
-  <h2>What’s in it</h2>
-  <section class="label" aria-label="Ingredients">
-    <h3>Ingredients</h3>
-    <p class="size" id="size"></p>
-    <hr class="rule-thick">
-    <div class="head"><span>Ingredient</span><span>Amount</span></div>
-    <hr class="rule-thin">
-    <ul id="ingredients"></ul>
-  </section>
-
-  <h2>Warnings</h2>
-  <ul class="warnings" id="warnings"></ul>
-
-  <section class="qrbox" aria-label="Payment">
-    <h2 id="payText"></h2>
-    <div class="qr" id="payQr"></div>
-    <p class="note" id="payNote"></p>
-    <a class="btn" id="payLink" hidden></a>
-  </section>
-
-  <section class="qrbox" aria-label="Share this page">
-    <h2 id="shareText"></h2>
-    <div class="qr" id="shareQr"></div>
-    <p class="small" id="shareUrl"></p>
-  </section>
+  <div class="qrs">
+    <section class="qrbox" aria-label="Payment">
+      <h2 id="payText"></h2>
+      <div class="qr" id="payQr"></div>
+      <p class="cap" id="payNote"></p>
+    </section>
+    <section class="qrbox" aria-label="Share this page">
+      <h2 id="shareText"></h2>
+      <div class="qr" id="shareQr"></div>
+      <p class="cap" id="shareUrl"></p>
+    </section>
+  </div>
 
   <footer id="contact"></footer>
 </main>
@@ -207,9 +206,9 @@ const SITE = {
   document.title = SITE.name;
   $("name").textContent = SITE.name;
   $("tagline").textContent = SITE.tagline;
-  $("price").textContent = SITE.price + " · " + SITE.size;
+  $("price").textContent = SITE.price + " / " + SITE.size;
   $("about").textContent = SITE.about;
-  $("directions").textContent = SITE.directions;
+  $("directions").textContent = "How to use: " + SITE.directions;
   $("size").textContent = "Net weight: " + SITE.size;
 
   SITE.ingredients.forEach((i) => {
@@ -229,7 +228,7 @@ const SITE = {
   $("payText").textContent = SITE.payText;
   $("payNote").textContent = SITE.payNote;
   $("shareText").textContent = SITE.shareText;
-  $("shareUrl").textContent = SITE.siteUrl;
+  $("shareUrl").textContent = SITE.siteUrl.replace(/^https?:\/\//, "");
   $("contact").textContent = SITE.contact;
 
   function placeholder(box, msg) {
@@ -237,34 +236,27 @@ const SITE = {
   }
 
   function makeQr(box, text) {
-    if (!window.QRCode) { placeholder(box, "QR code could not load. Check your connection."); return; }
+    if (!window.QRCode) { placeholder(box, "QR code could not load."); return; }
     box.innerHTML = "";
     new QRCode(box, { text: text, width: 512, height: 512, correctLevel: QRCode.CorrectLevel.M });
   }
 
   // Share QR
   if (SITE.siteUrl) makeQr($("shareQr"), SITE.siteUrl);
-  else placeholder($("shareQr"), "Set <b>siteUrl</b> at the top of index.html.");
+  else placeholder($("shareQr"), "Set <b>siteUrl</b> at the top.");
 
   // Payment QR
   const pay = $("payQr");
   if (SITE.payQrImage) {
     const img = new Image();
     img.alt = "QR code for payment";
-    img.onerror = () => placeholder(pay, "Payment image not found. Check the file name in <b>payQrImage</b>.");
+    img.onerror = () => placeholder(pay, "Image not found. Check <b>payQrImage</b>.");
     img.src = SITE.payQrImage;
     pay.appendChild(img);
   } else if (SITE.venmoUser) {
     makeQr(pay, "https://venmo.com/u/" + SITE.venmoUser.replace(/^@/, ""));
   } else {
-    placeholder(pay, "Set <b>venmoUser</b> at the top of index.html.");
-  }
-
-  if (SITE.payLink) {
-    const a = $("payLink");
-    a.href = SITE.payLink;
-    a.textContent = SITE.payLinkLabel;
-    a.hidden = false;
+    placeholder(pay, "Set <b>venmoUser</b> at the top.");
   }
 </script>
 </body>
