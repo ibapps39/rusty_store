@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  EDIT YOUR INFO HERE (just the part between the quotes)      ║
+  ║  Everything below the "STOP" line is design. No need to      ║
+  ║  touch it.                                                   ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<script>
+const SITE = {
+
+  // ---- The basics ----
+  name:     "Mountain Relief Cream",
+  tagline:  "Fast, cooling relief for sore muscles and achy joints.",
+  size:     "4 oz jar",
+  price:    "$15",
+
+  // ---- Short description (one or two sentences) ----
+  about: "Made in small batches. Rub a small amount into the sore area and feel the cooling relief set in.",
+
+  // ---- How to use ----
+  directions: "Apply a thin layer to the sore area up to 3 times a day. Rub in gently until absorbed. Wash your hands afterward.",
+
+  // ---- Ingredients: one line each, "name" and "amount" ----
+  // Add or delete lines freely. Keep the commas and curly braces.
+  ingredients: [
+    { name: "Menthol",        amount: "4%" },
+    { name: "Camphor",        amount: "3%" },
+    { name: "Arnica extract", amount: "2%" },
+    { name: "Shea butter",    amount: "" },
+    { name: "Beeswax",        amount: "" },
+    { name: "Coconut oil",    amount: "" },
+  ],
+
+  // ---- Warnings: one per line ----
+  warnings: [
+    "For external use only.",
+    "Do not apply to broken, irritated, or sensitive skin.",
+    "Keep away from eyes, nose, and mouth.",
+    "Do a small patch test first. Stop use if a rash or irritation appears.",
+    "Do not use with heating pads or tight bandages.",
+    "Ask a doctor before use if pregnant, nursing, or if pain lasts more than 7 days.",
+    "Keep out of reach of children.",
+  ],
+
+  // ---- Payment ----
+  // Put the QR code image file in the same folder as this page and
+  // type its file name here (e.g. "qr.png"). Leave "" to show a placeholder.
+  qrImage:     "qr.png",
+  payText:     "Scan to pay with Venmo",
+  venmoHandle: "@your-venmo-name",
+  payNote:     "Please put your name and “cream” in the payment note.",
+
+  // Optional extra payment link (PayPal, Cash App, etc). Leave "" to hide.
+  payLink:      "",
+  payLinkLabel: "Pay online",
+
+  // ---- Contact ----
+  contact: "Questions? Text or email: your-email@example.com",
+};
+</script>
+<!-- ═══════════════════ STOP: nothing below needs editing ═══════════════════ -->
+
+<title>Pain Relief Cream</title>
+<style>
+  :root {
+    --bg: #f3f7f6;
+    --card: #ffffff;
+    --ink: #13262a;
+    --muted: #4d6366;
+    --accent: #0d7a78;
+    --accent-ink: #ffffff;
+    --line: #13262a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1c1e;
+      --card: #172a2d;
+      --ink: #eaf3f2;
+      --muted: #9db5b7;
+      --accent: #4fc3bf;
+      --accent-ink: #0f1c1e;
+      --line: #eaf3f2;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: clamp(2.2rem, 8vw, 3.4rem); line-height: 1.05; margin: 0 0 12px; letter-spacing: -0.02em; }
+  h2 { font-size: 1.25rem; margin: 40px 0 12px; }
+  .tagline { font-size: 1.25rem; color: var(--muted); margin: 0 0 8px; }
+  .price { font-weight: 700; margin: 0 0 24px; }
+
+  /* Ingredient label */
+  .label {
+    background: var(--card);
+    border: 3px solid var(--line);
+    padding: 14px 16px;
+    max-width: 380px;
+  }
+  .label h3 { margin: 0; font-size: 2rem; line-height: 1; letter-spacing: -0.01em; }
+  .label .size { margin: 4px 0 0; font-size: 0.95rem; }
+  .label .rule-thick { border: 0; border-top: 8px solid var(--line); margin: 8px 0; }
+  .label .rule-thin  { border: 0; border-top: 1px solid var(--line); margin: 0; }
+  .label ul { list-style: none; margin: 0; padding: 0; }
+  .label li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .label li:last-child { border-bottom: 0; }
+  .label .head { font-weight: 700; font-size: 0.9rem; display: flex; justify-content: space-between; padding: 2px 0; }
+
+  .warnings { padding-left: 1.2em; margin: 0; }
+  .warnings li { margin-bottom: 6px; }
+
+  /* Payment: the big moment */
+  .pay {
+    background: var(--card);
+    border: 3px solid var(--accent);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    margin-top: 40px;
+  }
+  .pay h2 { margin: 0 0 16px; font-size: 1.6rem; }
+  .qr {
+    width: min(320px, 100%);
+    aspect-ratio: 1;
+    margin: 0 auto 16px;
+    background: #fff;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .qr img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .qr .placeholder { color: #555; padding: 20px; font-size: 1rem; }
+  .handle { font-size: 1.5rem; font-weight: 700; margin: 0; }
+  .note { color: var(--muted); margin: 8px 0 0; }
+  .btn {
+    display: inline-block; margin-top: 16px; padding: 12px 22px;
+    background: var(--accent); color: var(--accent-ink);
+    font-weight: 700; text-decoration: none; border-radius: 10px;
+  }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="name"></h1>
+  <p class="tagline" id="tagline"></p>
+  <p class="price" id="price"></p>
+  <p id="about"></p>
+
+  <h2>How to use</h2>
+  <p id="directions"></p>
+
+  <h2>What’s in it</h2>
+  <section class="label" aria-label="Ingredients">
+    <h3>Ingredients</h3>
+    <p class="size" id="size"></p>
+    <hr class="rule-thick">
+    <div class="head"><span>Ingredient</span><span>Amount</span></div>
+    <hr class="rule-thin">
+    <ul id="ingredients"></ul>
+  </section>
+
+  <h2>Warnings</h2>
+  <ul class="warnings" id="warnings"></ul>
+
+  <section class="pay" aria-label="Payment">
+    <h2 id="payText"></h2>
+    <div class="qr" id="qr"></div>
+    <p class="handle" id="handle"></p>
+    <p class="note" id="payNote"></p>
+    <a class="btn" id="payLink" hidden></a>
+  </section>
+
+  <footer id="contact"></footer>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  document.title = SITE.name;
+  $("name").textContent = SITE.name;
+  $("tagline").textContent = SITE.tagline;
+  $("price").textContent = SITE.price + " · " + SITE.size;
+  $("about").textContent = SITE.about;
+  $("directions").textContent = SITE.directions;
+  $("size").textContent = "Net weight: " + SITE.size;
+
+  SITE.ingredients.forEach((i) => {
+    const li = document.createElement("li");
+    li.innerHTML = "<span></span><span></span>";
+    li.children[0].textContent = i.name;
+    li.children[1].textContent = i.amount;
+    $("ingredients").appendChild(li);
+  });
+
+  SITE.warnings.forEach((w) => {
+    const li = document.createElement("li");
+    li.textContent = w;
+    $("warnings").appendChild(li);
+  });
+
+  $("payText").textContent = SITE.payText;
+  $("handle").textContent = SITE.venmoHandle;
+  $("payNote").textContent = SITE.payNote;
+  $("contact").textContent = SITE.contact;
+
+  const qr = $("qr");
+  function showPlaceholder() {
+    qr.innerHTML = '<div class="placeholder">QR code goes here.<br>Add your image file and set <b>qrImage</b> at the top of index.html.</div>';
+  }
+  if (SITE.qrImage) {
+    const img = new Image();
+    img.alt = "QR code for payment";
+    img.onerror = showPlaceholder;
+    img.src = SITE.qrImage;
+    qr.appendChild(img);
+  } else {
+    showPlaceholder();
+  }
+
+  if (SITE.payLink) {
+    const a = $("payLink");
+    a.href = SITE.payLink;
+    a.textContent = SITE.payLinkLabel;
+    a.hidden = false;
+  }
+</script>
+</body>
+</html>
